@@ -3,46 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Nexo Digital — Consultoria, estratégia e sites de alta conversão para empresas e marcas em Angola, Portugal, Brasil e mercado global.">
-    <meta name="theme-color" content="#080c14">
-    <title>Nexo Studio | Estratégia &amp; Presença Digital de Alto Impacto</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23080c14' stroke='%2310b981' stroke-width='2.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='%2310b981'%3EN%3C/text%3E%3C/svg%3E">
+    <meta name="description" content="Nexo Digital Studio — Consultoria digital, landing pages de alta conversão e sites comerciais em Luanda e mercado internacional.">
+    <meta name="theme-color" content="#07090d">
+    <title>Nexo Digital Studio — Estratégia &amp; Experiências Web</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2307090d'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%2310b981' stroke-width='2.5'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='28' fill='%2310b981'%3EN%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <div class="custom-cursor" id="custom-cursor" aria-hidden="true"><span class="cursor-label" id="cursor-label"></span></div>
+
     <header class="site-header" id="top">
         <div class="header-inner">
-            <a class="brand" href="#top" aria-label="Nexo Studio">
-                <span class="brand-mark" aria-hidden="true">N</span>
+            <a class="brand" href="#top" aria-label="Nexo Digital Studio">
+                <span class="brand-mark">N</span>
                 <span class="brand-text">
-                    <strong>Nexo</strong>
-                    <small data-i18n="brand.sub">Digital Studio</small>
+                    <strong>NEXO</strong>
+                    <small data-i18n="brand.sub">Digital Studio · Global</small>
                 </span>
             </a>
 
             <nav class="main-nav" aria-label="Navegação principal">
                 <a href="#planos" data-i18n="nav.plans">Planos</a>
-                <a href="#processo" data-i18n="nav.process">Processo</a>
-                <a href="#proposta" data-i18n="nav.quote">Pedir Proposta</a>
+                <a href="#entregas" data-i18n="nav.deliverables">Entregas</a>
+                <a href="#iniciar" data-i18n="nav.start">Iniciar</a>
             </nav>
 
             <div class="header-actions">
-                <select class="currency-select" data-currency-select aria-label="Moeda / Currency">
+                <select class="currency-select" id="currency-select" aria-label="Moeda / Currency">
                     <option value="AOA">Kz</option>
                     <option value="USD">US$</option>
-                    <option value="EUR">€ EUR</option>
-                    <option value="BRL">R$ BRL</option>
+                    <option value="EUR">€</option>
+                    <option value="BRL">R$</option>
                 </select>
                 <div class="lang-switch" role="group" aria-label="Idioma / Language">
                     <button type="button" class="lang-btn is-active" data-lang="pt" aria-pressed="true">PT</button>
                     <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
                 </div>
-                <a class="btn-header" href="#proposta" data-i18n="header.cta">Começar</a>
+                <a class="header-cta magnetic" href="#iniciar" data-i18n="header.cta">Pedir Proposta ↗</a>
                 <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-drawer">
-                    <span></span><span></span><span></span>
+                    <span></span><span></span>
                 </button>
             </div>
         </div>
@@ -50,161 +53,229 @@
 
     <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
     <aside class="mobile-drawer" id="mobile-drawer" aria-label="Menu móvel" aria-hidden="true">
-        <div class="drawer-head">
-            <span class="brand">
-                <span class="brand-mark" aria-hidden="true">N</span>
-                <span class="brand-text"><strong>Nexo</strong><small data-i18n="brand.sub">Digital Studio</small></span>
-            </span>
+        <div class="drawer-header">
+            <span class="drawer-brand">NEXO / STUDIO</span>
             <button type="button" class="drawer-close" id="drawer-close" aria-label="Fechar menu">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
             </button>
         </div>
-        <nav class="drawer-nav">
-            <a href="#planos" data-drawer-close data-i18n="nav.plans">Planos</a>
-            <a href="#processo" data-drawer-close data-i18n="nav.process">Processo</a>
-            <a href="#proposta" data-drawer-close data-i18n="nav.quote">Pedir Proposta</a>
+        <nav class="drawer-nav" aria-label="Links móveis">
+            <a href="#planos" data-drawer-close><em>01</em><span data-i18n="nav.plans">Planos</span></a>
+            <a href="#entregas" data-drawer-close><em>02</em><span data-i18n="nav.deliverables">Entregas</span></a>
+            <a href="#iniciar" data-drawer-close><em>03</em><span data-i18n="nav.start">Iniciar</span></a>
         </nav>
-        <div class="drawer-foot">
+        <div class="drawer-footer">
             <div class="drawer-controls">
                 <div class="lang-switch" role="group" aria-label="Idioma / Language">
                     <button type="button" class="lang-btn is-active" data-lang="pt" aria-pressed="true">PT</button>
                     <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
                 </div>
-                <select class="currency-select" data-currency-select aria-label="Moeda / Currency">
-                    <option value="AOA">Kz (AOA)</option>
-                    <option value="USD">US$ (USD)</option>
-                    <option value="EUR">€ (EUR)</option>
-                    <option value="BRL">R$ (BRL)</option>
+                <select class="currency-select" id="currency-select-mobile" aria-label="Moeda / Currency">
+                    <option value="AOA">Kz</option>
+                    <option value="USD">US$</option>
+                    <option value="EUR">€</option>
+                    <option value="BRL">R$</option>
                 </select>
             </div>
-            <a class="btn btn-whatsapp btn-block" href="#proposta" data-drawer-close data-i18n="hero.ctaPrimary">Falar no WhatsApp</a>
+            <a class="btn btn-accent btn-block" href="#iniciar" data-drawer-close data-i18n="header.ctaMobile">Falar no WhatsApp</a>
         </div>
     </aside>
 
     <main>
-        <section class="hero">
-            <div class="hero-glow" aria-hidden="true"></div>
-            <div class="container hero-grid">
-                <div class="hero-copy">
-                    <div class="pill">
-                        <span class="dot" aria-hidden="true"></span>
-                        <span data-i18n="hero.pill">Negócios Digitais · Entrega rápida &amp; foco em vendas</span>
-                    </div>
+        <!-- ACT 01: AVANT-GARDE COLOR-MORPHING HERO -->
+        <section class="hero-stage" id="hero">
+            <div class="hero-atmosphere" aria-hidden="true"></div>
+            <div class="hero-gridlines" aria-hidden="true"></div>
+            <div class="hero-giant-layer" id="hero-giant-layer" aria-hidden="true">
+                <span class="hero-giant-word" id="hero-giant-word">CONVERSÃO</span>
+            </div>
 
-                    <h1 data-i18n-html="hero.title">Clareza visual para vender mais <em>desde o primeiro segundo.</em></h1>
-
-                    <p class="hero-lead" data-i18n="hero.lead">
-                        Ajudamos marcas, consultores e empresas a transformar a sua apresentação digital num canal direto de pedidos qualificados pelo WhatsApp.
-                    </p>
-
-                    <div class="hero-actions">
-                        <a class="btn btn-whatsapp" href="#proposta">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.41ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.25c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.04-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
-                            <span data-i18n="hero.ctaPrimary">Falar no WhatsApp</span>
-                        </a>
-                        <a class="btn btn-outline" href="#planos" data-i18n="hero.ctaSecondary">Ver planos</a>
-                    </div>
-
-                    <div class="hero-metrics">
-                        <div><strong>72h</strong><span data-i18n="hero.m1">Primeira demo</span></div>
-                        <div><strong>3x</strong><span data-i18n="hero.m2">Mais clareza</span></div>
-                        <div><strong>100%</strong><span data-i18n="hero.m3">Mobile-first</span></div>
-                    </div>
+            <div class="container hero-shell">
+                <div class="hero-top-meta">
+                    <span class="live-indicator"><i aria-hidden="true"></i><span data-i18n="hero.status">Estúdio Digital · Angola, Europa &amp; Américas</span></span>
+                    <span class="hero-index" id="hero-index">01 / 03 — LANDING EXPRESS</span>
                 </div>
 
-                <aside class="hero-stage" aria-label="Soluções em destaque">
-                    <div class="stage-card">
-                        <div class="stage-top">
-                            <span id="stage-counter">01 / 03</span>
-                            <span class="stage-badge" id="stage-badge">Mais escolhido</span>
+                <div class="hero-editorial-grid">
+                    <div class="hero-headline-col">
+                        <h1 class="display-title" data-i18n-html="hero.title">
+                            <span class="mask-line"><span class="mask-inner">Presença digital</span></span>
+                            <span class="mask-line"><span class="mask-inner"><em>que transforma</em></span></span>
+                            <span class="mask-line"><span class="mask-inner">cliques em receita.</span></span>
+                        </h1>
+                        <p class="hero-statement" data-i18n="hero.lead">
+                            Design de direção criativa, engenharia leve e pacotes transparentes em 4 moedas — sem mensalidades ocultas e com entrega pronta a vender no WhatsApp.
+                        </p>
+                        <div class="hero-cta-row">
+                            <a class="btn btn-accent magnetic" href="#planos" data-cursor="PLANOS">
+                                <span data-i18n="hero.ctaPrimary">Ver Planos Transparentes</span>
+                                <span aria-hidden="true">→</span>
+                            </a>
+                            <a class="btn btn-ghost-light magnetic" href="#iniciar" data-cursor="BRIEFING" data-i18n="hero.ctaSecondary">Enviar Briefing</a>
                         </div>
-                        <div class="stage-media">
-                            <img class="stage-img is-active" id="stage-img-a" src="assets/hero-business.jpg" alt="Equipa digital em estratégia">
-                            <img class="stage-img" id="stage-img-b" src="assets/team-meeting.jpg" alt="" aria-hidden="true">
-                            <div class="stage-scrim" aria-hidden="true"></div>
-                            <div class="stage-price-pill">
-                                <strong id="stage-price">95.000 Kz</strong>
-                                <span id="stage-delivery">Entrega em 5 dias</span>
+                    </div>
+
+                    <div class="hero-visual-col">
+                        <div class="visual-frame" id="visual-frame" data-cursor="PACOTE">
+                            <img class="hero-slide is-active" id="hero-slide-a" src="assets/hero-business.jpg" alt="Equipa digital em estratégia">
+                            <img class="hero-slide" id="hero-slide-b" src="assets/team-meeting.jpg" alt="" aria-hidden="true">
+                            <div class="visual-frame-vignette" aria-hidden="true"></div>
+                        </div>
+
+                        <aside class="hero-dossier" aria-label="Solução em destaque">
+                            <div class="dossier-meta">
+                                <span id="dossier-badge">Mais escolhido</span>
+                                <span id="dossier-del">Entrega em 5 dias</span>
                             </div>
-                        </div>
-                        <div class="stage-info">
-                            <div>
-                                <h2 id="stage-title">Landing Page Express</h2>
-                                <p id="stage-desc">Página editorial rápida, bilingue PT/EN e botão direto para vendas no WhatsApp.</p>
+                            <h2 id="dossier-title">Landing Page Express</h2>
+                            <p id="dossier-desc">Página editorial rápida, bilingue PT/EN e botão direto para vendas no WhatsApp.</p>
+                            <div class="dossier-foot">
+                                <strong class="dossier-price" id="dossier-price">95.000 Kz</strong>
+                                <button type="button" class="dossier-cta" id="dossier-pick" data-cursor="ESCOLHER">
+                                    <span data-i18n="stage.pick">Selecionar plano</span>
+                                    <span aria-hidden="true">→</span>
+                                </button>
                             </div>
-                            <button type="button" class="stage-pick-btn" id="stage-pick-btn" data-i18n="stage.btn">Escolher</button>
-                        </div>
-                        <div class="stage-tabs" role="tablist" aria-label="Alternar solução">
-                            <button type="button" class="stage-tab is-active" role="tab" aria-selected="true" data-stage="0">
-                                <span class="tab-dot" style="--dot:#10b981"></span><span data-i18n="stage.t0">Express</span>
-                            </button>
-                            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="1">
-                                <span class="tab-dot" style="--dot:#8b5cf6"></span><span data-i18n="stage.t1">Empresarial</span>
-                            </button>
-                            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="2">
-                                <span class="tab-dot" style="--dot:#f59e0b"></span><span data-i18n="stage.t2">Redesign</span>
-                            </button>
-                        </div>
+                        </aside>
                     </div>
-                </aside>
+                </div>
+
+                <div class="universe-bar">
+                    <div class="orb-switcher" role="tablist" aria-label="Soluções digitais">
+                        <button type="button" class="orb-item is-active" role="tab" aria-selected="true" data-stage="0">
+                            <span class="orb-thumb"><img src="assets/hero-business.jpg" alt=""></span>
+                            <span class="orb-meta"><small>01</small><strong data-i18n="stage.t0">Express</strong></span>
+                        </button>
+                        <button type="button" class="orb-item" role="tab" aria-selected="false" data-stage="1">
+                            <span class="orb-thumb"><img src="assets/team-meeting.jpg" alt=""></span>
+                            <span class="orb-meta"><small>02</small><strong data-i18n="stage.t1">Business</strong></span>
+                        </button>
+                        <button type="button" class="orb-item" role="tab" aria-selected="false" data-stage="2">
+                            <span class="orb-thumb"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=240&q=75" alt=""></span>
+                            <span class="orb-meta"><small>03</small><strong data-i18n="stage.t2">Redesign</strong></span>
+                        </button>
+                    </div>
+                    <div class="scroll-cue" aria-hidden="true">
+                        <span data-i18n="hero.scroll">Scroll para explorar</span>
+                        <span class="scroll-line"></span>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <section class="section plans-section" id="planos">
+        <!-- MARQUEE -->
+        <section class="marquee-band" aria-label="Especialidades Nexo">
+            <div class="marquee-track">
+                <div class="marquee-group" data-i18n-html="marquee.text">
+                    <span>DIREÇÃO CRIATIVA EDITORIAL</span><i>✦</i>
+                    <span>BILINGUE PT/EN &amp; 4 MOEDAS</span><i>✦</i>
+                    <span>ENTREGA EM 5 A 12 DIAS</span><i>✦</i>
+                    <span>SEM MENSALIDADES OCULTAS</span><i>✦</i>
+                </div>
+                <div class="marquee-group" aria-hidden="true" data-i18n-html="marquee.text">
+                    <span>DIREÇÃO CRIATIVA EDITORIAL</span><i>✦</i>
+                    <span>BILINGUE PT/EN &amp; 4 MOEDAS</span><i>✦</i>
+                    <span>ENTREGA EM 5 A 12 DIAS</span><i>✦</i>
+                    <span>SEM MENSALIDADES OCULTAS</span><i>✦</i>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACT 02: ARCHITECTURAL HAIRLINE PACKAGES LEDGER (ZERO BUBBLY CARDS) -->
+        <section class="plans-section" id="planos">
             <div class="container">
-                <div class="section-head">
+                <div class="section-head reveal">
                     <div>
-                        <p class="eyebrow" data-i18n="plans.eyebrow">Investimento claro</p>
-                        <h2 data-i18n-html="plans.title">Planos simples, sem <em>taxas escondidas.</em></h2>
+                        <p class="eyebrow" data-i18n="plans.eyebrow">Investimento Transparente · Pagamento Único</p>
+                        <h2 data-i18n-html="plans.title">Três formatos claros,<br><em>zero letras pequenas.</em></h2>
                     </div>
-                    <p class="section-sub" data-i18n="plans.sub">Altera a moeda no topo para ver a referência imediata em Kz, US$, € ou R$.</p>
+                    <p class="head-note" data-i18n="plans.lead">Escolhe o nível certo para a fase atual da tua marca. O plano selecionado vai direto para o teu briefing.</p>
                 </div>
 
-                <div class="plans-grid" id="plans-grid"></div>
+                <div class="plans-ledger" id="plans-ledger"></div>
             </div>
         </section>
 
-        <section class="section process-section" id="processo">
+        <!-- ACT 03: MANIFESTO + DELIVERABLES -->
+        <section class="deliverables-section" id="entregas">
             <div class="container">
-                <div class="section-head">
-                    <div>
-                        <p class="eyebrow" data-i18n="proc.eyebrow">Método Nexo</p>
-                        <h2 data-i18n-html="proc.title">Lançamento sem complicações <em>em 3 etapas.</em></h2>
-                    </div>
+                <div class="manifesto-type reveal" data-i18n-html="manifesto.lines">
+                    <span>MENOS PALAVRAS.</span>
+                    <span class="serif-line">Design memorável.</span>
+                    <span>VENDAS DIÁRIAS.</span>
                 </div>
-                <div class="proc-grid">
-                    <article class="proc-card"><span>01</span><h3 data-i18n="proc.p1Title">Briefing Objetivo</h3><p data-i18n="proc.p1Desc">Alinhamos o teu público, oferta, preços e o canal de contacto principal em 15 minutos.</p></article>
-                    <article class="proc-card"><span>02</span><h3 data-i18n="proc.p2Title">Design &amp; Protótipo Vivo</h3><p data-i18n="proc.p2Desc">Recebes o link de pré-visualização real para testar no telemóvel e aprovar cada detalhe.</p></article>
-                    <article class="proc-card"><span>03</span><h3 data-i18n="proc.p3Title">Publicação &amp; Conversão</h3><p data-i18n="proc.p3Desc">Site leve no ar, pronto para partilhar na bio do Instagram, anúncios e mensagens diretas.</p></article>
+
+                <div class="deliverables-split">
+                    <div class="deliv-photo reveal" data-parallax="0.06">
+                        <img src="assets/team-meeting.jpg" alt="Equipa Nexo Digital em reunião estratégica" loading="lazy">
+                    </div>
+                    <div class="deliv-rows">
+                        <article class="deliv-row reveal">
+                            <span>01</span>
+                            <div><h3 data-i18n="del.s1.t">Identidade Sob Medida</h3><p data-i18n="del.s1.d">Tipografia editorial, paleta exclusiva e micro-interações pensadas para a tua audiência — nunca um modelo repetido.</p></div>
+                        </article>
+                        <article class="deliv-row reveal">
+                            <span>02</span>
+                            <div><h3 data-i18n="del.s2.t">Velocidade em Dados Móveis</h3><p data-i18n="del.s2.d">Código limpo em HTML5, CSS3 e JavaScript puro para abrir em menos de 1 segundo no telemóvel.</p></div>
+                        </article>
+                        <article class="deliv-row reveal">
+                            <span>03</span>
+                            <div><h3 data-i18n="del.s3.t">Conversão Direta no WhatsApp</h3><p data-i18n="del.s3.d">Calculadoras, catálogos e briefings estruturados que enviam o cliente pronto a fechar diretamente no teu WhatsApp.</p></div>
+                        </article>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section class="section quote-section" id="proposta">
-            <div class="container quote-grid">
-                <div class="quote-copy">
-                    <p class="eyebrow" data-i18n="quote.eyebrow">Próximo passo</p>
-                    <h2 data-i18n-html="quote.title">Vamos elevar a imagem <em>da tua empresa?</em></h2>
-                    <p data-i18n="quote.lead">Escolhe o plano e envia o resumo diretamente para o nosso WhatsApp para receberes a proposta hoje mesmo.</p>
+        <!-- ACT 04: FULL-BLEED KICKOFF ATELIER -->
+        <section class="kickoff-atelier" id="iniciar">
+            <div class="atelier-bg" aria-hidden="true">
+                <img src="assets/hero-business.jpg" alt="" data-parallax="0.05">
+                <div class="atelier-scrim"></div>
+            </div>
+
+            <div class="container atelier-grid">
+                <div class="atelier-copy reveal">
+                    <p class="eyebrow" data-i18n="start.eyebrow">Kickoff Rápido · WhatsApp</p>
+                    <h2 data-i18n-html="start.title">Lança a nova versão da tua marca <em>esta semana.</em></h2>
+                    <p class="atelier-lead" data-i18n="start.lead">Indica o nome da tua empresa e o plano desejado para receberes uma proposta visual e prazo de entrega hoje mesmo.</p>
+                    <div class="selected-plan-box">
+                        <span data-i18n="start.selectedLabel">PLANO SELECIONADO</span>
+                        <strong id="selected-plan-display">Landing Page Express · 95.000 Kz</strong>
+                    </div>
                 </div>
 
-                <form class="quote-form" id="biz-form" novalidate>
-                    <div class="field">
-                        <label for="biz-name" data-i18n="form.name">O teu nome</label>
-                        <input id="biz-name" type="text" name="name" placeholder="Ex.: André Lopes" data-i18n-placeholder="form.namePh" required autocomplete="name">
+                <form class="atelier-form reveal" id="brief-form" novalidate>
+                    <div class="form-head">
+                        <span data-i18n="form.kicker">PROPOSTA EM 24H</span>
+                        <h3 data-i18n="form.heading">Sobre o teu negócio</h3>
                     </div>
+
                     <div class="field">
-                        <label for="biz-company" data-i18n="form.company">Nome da empresa / marca</label>
-                        <input id="biz-company" type="text" name="company" placeholder="Ex.: Lopes Consultoria" data-i18n-placeholder="form.companyPh">
+                        <label for="n-name" data-i18n="form.nameLabel">Nome ou marca</label>
+                        <input id="n-name" name="name" type="text" placeholder="Ex.: Clínica Vida / João Costa" data-i18n-placeholder="form.namePlaceholder" required autocomplete="name">
                     </div>
-                    <div class="field">
-                        <label for="plan-select" data-i18n="form.plan">Plano pretendido</label>
-                        <select id="plan-select" name="plan"></select>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="n-plan" data-i18n="form.planLabel">Plano</label>
+                            <select id="n-plan" name="plan">
+                                <option value="express" data-i18n="opt.express">Landing Page Express</option>
+                                <option value="business" data-i18n="opt.business">Site Comercial Interativo</option>
+                                <option value="redesign" data-i18n="opt.redesign">Redesign Editorial</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="n-sector" data-i18n="form.sectorLabel">Setor</label>
+                            <input id="n-sector" name="sector" type="text" placeholder="Ex.: Restauração, Saúde, Loja" data-i18n-placeholder="form.sectorPlaceholder" required>
+                        </div>
                     </div>
-                    <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
-                    <button type="submit" class="btn btn-whatsapp btn-block">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.41ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.25c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.04-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
-                        <span data-i18n="form.submit">Pedir Proposta no WhatsApp</span>
+
+                    <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+
+                    <button type="submit" class="btn btn-whatsapp btn-block magnetic">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.41ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.25c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.04-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
+                        <span data-i18n="form.submit">Enviar Briefing no WhatsApp</span>
                     </button>
                 </form>
             </div>
@@ -213,8 +284,8 @@
 
     <footer class="site-footer">
         <div class="container footer-inner">
-            <p><strong>Nexo Digital Studio</strong> · Angola, Portugal, Brasil &amp; Global</p>
-            <span><span data-i18n="footer.by">Demo criada por</span> <a href="https://clutchjcs26.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Clutch.jcs Solutions</a> · WhatsApp +244 959 863 822</span>
+            <span><strong>Nexo Digital Studio</strong> · Luanda &amp; Global Remote</span>
+            <span data-i18n-html="footer.credit">Demo interativa por <a href="https://clutchjcs26.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Clutch.jcs Solutions</a></span>
         </div>
     </footer>
 
