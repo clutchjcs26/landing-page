@@ -606,6 +606,9 @@ drawerBackdrop.addEventListener("click", closeDrawer);
 document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && mobileDrawer.classList.contains("is-open")) closeDrawer();
 });
+window.addEventListener("resize", () => {
+    if (window.innerWidth > 1040 && mobileDrawer.classList.contains("is-open")) closeDrawer();
+});
 
 document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener("click", (e) => {
